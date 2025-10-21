@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anti-Cubing Scramble</title>
+  <script type="module">
+    import { Cube3D } from "https://cdn.cubing.net/js/cubing/twisty";
+    import { Alg } from "https://cdn.cubing.net/js/cubing/alg";
+
+    // 🔒 Put your scramble algorithm here
+    const scramble = new Alg("R U R' U'");
+
+    const cube = new Cube3D({
+      hintFacelets: "none", // removes colored hints
+      background: "white",
+      controlType: "orbit", // allows users to rotate the view
+    });
+
+    document.body.appendChild(cube);
+
+    // Apply scramble when cube loads
+    cube.experimentalModel.applyAlg(scramble);
+  </script>
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f7f7f7;
+      margin: 0;
+    }
+    twisty-player, canvas {
+      width: 90vmin;
+      height: 90vmin;
+    }
+  </style>
+</head>
+<body>
+</body>
+</html>
