@@ -2,42 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anti-Cubing Scramble</title>
-  <script type="module">
-    import { Cube3D } from "https://cdn.cubing.net/js/cubing/twisty";
-    import { Alg } from "https://cdn.cubing.net/js/cubing/alg";
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scrambled Cube</title>
 
-    // 🔒 Put your scramble algorithm here
-    const scramble = new Alg("R U R' U'");
-
-    const cube = new Cube3D({
-      hintFacelets: "none", // removes colored hints
-      background: "white",
-      controlType: "orbit", // allows users to rotate the view
-    });
-
-    document.body.appendChild(cube);
-
-    // Apply scramble when cube loads
-    cube.experimentalModel.applyAlg(scramble);
-  </script>
+  <!-- ✅ This script loads the entire cubing.net player safely -->
+  <script src="https://cdn.cubing.net/js/cubing/twisty" type="module"></script>
 
   <style>
     body {
+      margin: 0;
+      background: #111;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      background: #f7f7f7;
-      margin: 0;
     }
-    twisty-player, canvas {
-      width: 90vmin;
-      height: 90vmin;
+
+    twisty-player {
+      width: 75vmin;
+      height: 75vmin;
+      background: #111;
     }
   </style>
 </head>
 <body>
+
+  <!-- 👇 This is the cube viewer -->
+  <twisty-player
+    puzzle="3x3x3"
+    alg="L2 R2 F2 U R2 F2 D F2 D2 B2 L2 U F' L' D2 F' D R2 U2 F' U'"
+    background="none"
+    control-panel="none"
+    camera-distance="5"
+  ></twisty-player>
+
 </body>
 </html>
